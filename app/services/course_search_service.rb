@@ -27,6 +27,7 @@ class CourseSearchService
     scope = scope.with_send if send_courses_filter?
     scope = scope.within(filter[:radius], origin: origin) if locations_filter?
     scope = scope.with_funding_types(funding_types) if funding_types.any?
+    scope = scope.with_minimum_degree_types(minimum_degree_types) if minimum_degree_types.any?
     scope = scope.changed_since(filter[:updated_since]) if updated_since_filter?
 
     # The 'where' scope will remove duplicates
@@ -204,6 +205,12 @@ private
     return [] if filter[:funding_type].blank?
 
     filter[:funding_type].split(",")
+  end
+
+  def minimum_degree_types
+    return [] if filter[:minimum_degree_type].blank?
+
+    filter[:minimum_degree_type].split(",")
   end
 
   def subject_codes

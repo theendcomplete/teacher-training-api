@@ -980,6 +980,44 @@ describe Course, type: :model do
       end
     end
 
+    describe ".with_minimum_degree_types" do
+      let(:two_two_course) { create(:course, degree_grade: :two_two) }
+      let(:third_class_course) { create(:course, degree_grade: :third_class) }
+      let(:minimum_degree_not_required_course) { create(:course, degree_grade: :not_required) }
+
+      subject { described_class.with_minimum_degree_types(minimum_degree_types) }
+
+      before do
+        two_two_course
+        third_class_course
+        minimum_degree_not_required_course
+      end
+
+      context "two_two courses" do
+        let(:minimum_degree_types) { %w[two_two] }
+
+        it "returns courses that require a minum of a two two degree" do
+          expect(subject).to contain_exactly(two_two_course)
+        end
+      end
+
+      context "third class degree courses" do
+        let(:minimum_degree_types) { %w[third_class] }
+
+        it "returns courses that require a minimum of a third class degree" do
+          expect(subject).to contain_exactly(third_class_course)
+        end
+      end
+
+      context "courses without a minimum degree requirement" do
+        let(:minimum_degree_types) { %w[not_required] }
+
+        it "returns courses without a minimum degree requirement" do
+          expect(subject).to contain_exactly(minimum_degree_not_required_course)
+        end
+      end
+    end
+
     describe ".with_salary" do
       let(:course_higher_education_programme) do
         create(:course, program_type: :higher_education_programme)

@@ -255,6 +255,10 @@ class Course < ApplicationRecord
     where(program_type: program_types)
   end
 
+  scope :with_minimum_degree_types, ->(minimum_degree_types) do
+    where(degree_grade: minimum_degree_types)
+  end
+
   def self.entry_requirement_options_without_nil_choice
     ENTRY_REQUIREMENT_OPTIONS.reject { |option| option == :not_set }.keys.map(&:to_s)
   end
