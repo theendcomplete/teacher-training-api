@@ -44,6 +44,7 @@ jobs:
           terraform-base: ${{ matrix.terraform_base }}
           terraform-version-file: ${{ matrix.terraform_version_file }}
           validation-plan: ${{ matrix.validation_plan }}
+          target-branch: master
           service: ${{ vars.TEAMS_MSG_SERVICE_NAME }}
           teams-webhook-url: ${{ secrets.TEAMS_WEBHOOK_URL_INFRA }}
           gcp-project-id: rugged-abacus-218110
